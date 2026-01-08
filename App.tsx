@@ -1,13 +1,13 @@
 
-import React, { useState, useMemo } from 'react';
-import { Material, PurchaseRequest, User, RequestStatus } from './types';
-import { MATERIALS } from './constants';
-import Navbar from './components/Navbar';
-import MaterialStore from './components/MaterialStore';
-import MaterialDetail from './components/MaterialDetail';
-import UserDashboard from './components/UserDashboard';
-import SupplierDashboard from './components/SupplierDashboard';
-import LiteVizTool from './components/LiteVizTool';
+import React, { useState } from 'react';
+import { Material, PurchaseRequest, User, RequestStatus } from './types.js';
+import { MATERIALS } from './constants.js';
+import Navbar from './components/Navbar.js';
+import MaterialStore from './components/MaterialStore.js';
+import MaterialDetail from './components/MaterialDetail.js';
+import UserDashboard from './components/UserDashboard.js';
+import SupplierDashboard from './components/SupplierDashboard.js';
+import LiteVizTool from './components/LiteVizTool.js';
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<'store' | 'detail' | 'user' | 'supplier' | 'viz'>('store');
@@ -32,7 +32,7 @@ const App: React.FC = () => {
       id: Math.random().toString(36).substr(2, 9),
       materialId,
       userId: currentUser.id,
-      supplierId: 'supplier_1', // Mock supplier
+      supplierId: 'supplier_1',
       quantity,
       address,
       message,
@@ -49,10 +49,6 @@ const App: React.FC = () => {
         ? { ...req, status: newStatus, quotedPrice: price || req.quotedPrice, deliveryPhoto: photo || req.deliveryPhoto } 
         : req
     ));
-  };
-
-  const toggleSaveMaterial = (id: string) => {
-    setSavedMaterials(prev => prev.includes(id) ? prev.filter(mid => mid !== id) : [...prev, id]);
   };
 
   const renderPage = () => {
@@ -79,7 +75,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-slate-50">
       <Navbar 
         currentPage={currentPage} 
         setCurrentPage={setCurrentPage} 
@@ -89,14 +85,21 @@ const App: React.FC = () => {
       <main className="flex-grow container mx-auto px-4 py-8">
         {renderPage()}
       </main>
-      <footer className="bg-habesha-dark text-white py-8">
+      <footer className="bg-habesha-dark text-white py-12">
         <div className="container mx-auto px-4 text-center">
-          <p className="mb-2">© 2024 HabeshaBuild Construction Material Hub</p>
-          <div className="flex justify-center space-x-4">
-            <span className="text-habesha-green"><i className="fas fa-circle"></i> Quality</span>
-            <span className="text-habesha-yellow"><i className="fas fa-circle"></i> Trust</span>
-            <span className="text-habesha-red"><i className="fas fa-circle"></i> Ethiopia</span>
+          <div className="flex justify-center items-center space-x-2 mb-6">
+            <div className="w-8 h-8 bg-habesha-yellow rounded-lg flex items-center justify-center">
+              <i className="fas fa-cube text-habesha-dark"></i>
+            </div>
+            <span className="text-xl font-bold tracking-tighter">Ethio Material</span>
           </div>
+          <p className="text-slate-500 text-sm mb-6 max-w-md mx-auto">Providing professional-grade construction assets and procurement tools for the Ethiopian market.</p>
+          <div className="flex justify-center space-x-6 text-xs font-bold uppercase tracking-widest text-slate-400">
+            <span className="flex items-center"><i className="fas fa-check-circle text-habesha-green mr-2"></i> Quality</span>
+            <span className="flex items-center"><i className="fas fa-shield-alt text-habesha-yellow mr-2"></i> Trust</span>
+            <span className="flex items-center"><i className="fas fa-map-marker-alt text-habesha-red mr-2"></i> Local</span>
+          </div>
+          <p className="mt-8 text-[10px] text-slate-600 uppercase tracking-widest">© 2024 Ethio Material. All rights reserved.</p>
         </div>
       </footer>
     </div>
