@@ -1,0 +1,7 @@
+{
+  "name": "HabeshaBuild - Construction Material Hub",
+  "description": "A premium construction material marketplace and visualization tool tailored for the Ethiopian market, featuring bilingual support, supplier dashboards, and LiteViz floor plan painting.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
